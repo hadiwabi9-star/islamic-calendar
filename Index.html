@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamic Calendar — Hijri Dates & 12 Islamic Months</title>
+    <style>
+        :root {
+            --emerald-deep: #043927;
+            --emerald-dark: #065f46;
+            --emerald-main: #0f766e;
+            --emerald-soft: #d1fae5;
+            --emerald-tint: #f0fdf4;
+            --ivory: #fffdf8;
+            --ivory-warm: #faf5e8;
+            --gold: #d4af37;
+            --gold-bright: #f5d76e;
+            --text-dark: #132a24;
+            --text-muted: #4b635d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ddebe4;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.2) 0%, transparent 32%),
+                radial-gradient(circle at 88% 22%, rgba(15, 118, 110, 0.18) 0%, transparent 35%),
+                radial-gradient(circle at 15% 82%, rgba(6, 95, 70, 0.14) 0%, transparent 34%),
+                radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.18) 0%, transparent 34%),
+                linear-gradient(30deg, rgba(6, 95, 70, 0.055) 12%, transparent 12.5%, transparent 87%, rgba(6, 95, 70, 0.055) 87.5%, rgba(6, 95, 70, 0.055)),
+                linear-gradient(150deg, rgba(6, 95, 70, 0.055) 12%, transparent 12.5%, transparent 87%, rgba(6, 95, 70, 0.055) 87.5%, rgba(6, 95, 70, 0.055)),
+                linear-gradient(60deg, rgba(212, 175, 55, 0.07) 25%, transparent 25.5%, transparent 75%, rgba(212, 175, 55, 0.07) 75%, rgba(212, 175, 55, 0.07));
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 40px 70px, 40px 70px, 40px 70px;
+            background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 20px 35px, 0 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 22px 16px 84px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body.urdu-mode {
+            font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Segoe UI', Arial, sans-serif;
+        }
+
+        /* Ambient moving background particles */
+        .ambient-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .sparkle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--gold-bright) 0%, rgba(212, 175, 55, 0) 70%);
+            animation: driftSparkle 7s ease-in-out infinite;
+        }
+
+        .sparkle.s1 { width: 14px; height: 14px; top: 18%; left: 7%; animation-delay: 0s; }
+        .sparkle.s2 { width: 10px; height: 10px; top: 44%; left: 4%; animation-delay: -2s; }
+        .sparkle.s3 { width: 16px; height: 16px; top: 72%; left: 9%; animation-delay: -4s; }
+        .sparkle.s4 { width: 12px; height: 12px; top: 24%; right: 6%; animation-delay: -1.5s; }
+        .sparkle.s5 { width: 15px; height: 15px; top: 53%; right: 4%; animation-delay: -3.5s; }
+        .sparkle.s6 { width: 11px; height: 11px; top: 78%; right: 8%; animation-delay: -5s; }
+
+        @keyframes driftSparkle {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px) scale(0.9);
+                opacity: 0.45;
+            }
+            50% {
+                transform: translateY(-16px) translateX(6px) scale(1.25);
+                opacity: 0.95;
+            }
+        }
+
+        /* Top Purpose Banner */
+        .top-purpose-banner {
+            width: 100%;
+            max-width: 1140px;
+            background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-dark), var(--emerald-main));
+            color: var(--ivory);
+            border: 1.5px solid var(--gold);
+            border-radius: 16px;
+            padding: 14px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 26px rgba(4, 57, 39, 0.2);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .top-purpose-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(
+                45deg,
+                rgba(245, 215, 110, 0.07) 0px,
+                rgba(245, 215, 110, 0.07) 1px,
+                transparent 1px,
+                transparent 12px
+            );
+            pointer-events: none;
+        }
+
+        .purpose-left {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .purpose-dot {
+            width: 11px;
+            height: 11px;
+            background: var(--gold-bright);
+            border: 1.5px solid var(--ivory);
+            transform: rotate(45deg);
+            flex-shrink: 0;
+            animation: pulseGem 2.4s ease-in-out infinite;
+        }
+
+        @keyframes pulseGem {
+            0%, 100% { transform: rotate(45deg) scale(1); box-shadow: 0 0 8px rgba(245, 215, 110, 0.6); }
+            50% { transform: rotate(45deg) scale(1.22); box-shadow: 0 0 16px rgba(245, 215, 110, 1); }
+        }
+
+        .purpose-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            color: #ffffff;
+        }
+
+        .purpose-desc {
+            margin: 2px 0 0;
+            font-size: 12.5px;
+            color: #fde68a;
+        }
+
+        .purpose-pill {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 253, 248, 0.14);
+            border: 1px solid rgba(245, 215, 110, 0.6);
+            color: #fef08a;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Main Stage with Rich Side Columns */
+        .page-stage {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: 24px;
+            width: 100%;
+            max-width: 1140px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .side-panel {
+            flex: 1;
+            min-width: 210px;
+            max-width: 290px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 10px;
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(255, 253, 248, 0.65) 0%, rgba(240, 253, 244, 0.45) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: inset 0 0 24px rgba(15, 118, 110, 0.06);
+            position: relative;
+        }
+
+        .side-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 8px;
+        }
+
+        .lantern-wrap {
+            transform-origin: top center;
+            animation: gentleSway 4.4s ease-in-out infinite;
+            filter: drop-shadow(0 12px 18px rgba(4, 57, 39, 0.24));
+        }
+
+        .side-panel.right .lantern-wrap {
+            animation-delay: -2.1s;
+        }
+
+        .lantern-wrap.medium {
+            animation: gentleSwayMid 5s ease-in-out infinite;
+        }
+
+        .lantern-wrap.small {
+            animation: gentleSwaySmall 5.6s ease-in-out infinite;
+        }
+
+        .floating-star {
+            animation: floatStar 3.6s ease-in-out infinite;
+            filter: drop-shadow(0 5px 10px rgba(212, 175, 55, 0.45));
+        }
+
+        .floating-star.delay-1 {
+            animation-delay: -1.1s;
+        }
+
+        .floating-star.delay-2 {
+            animation-delay: -2.2s;
+        }
+
+        .floating-star.delay-3 {
+            animation-delay: -3.1s;
+        }
+
+        .orbit-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--ivory);
+            border: 1.5px solid var(--gold);
+            box-shadow: 0 6px 16px rgba(4, 57, 39, 0.18);
+            animation: spinSlow 12s linear infinite;
+        }
+
+        .pulse-medallion {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--emerald-dark), var(--emerald-main));
+            color: #fef08a;
+            border: 1px solid var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 6px 14px rgba(4, 57, 39, 0.18);
+            animation: floatPill 4.2s ease-in-out infinite;
+        }
+
+        .side-divider-line {
+            width: 2px;
+            height: 28px;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            animation: stretchLine 3s ease-in-out infinite;
+        }
+
+        @keyframes stretchLine {
+            0%, 100% { opacity: 0.45; transform: scaleY(0.85); }
+            50% { opacity: 1; transform: scaleY(1.15); }
+        }
+
+        @keyframes floatPill {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(-3.5deg); }
+            50% { transform: rotate(3.5deg); }
+        }
+
+        @keyframes gentleSwayMid {
+            0%, 100% { transform: rotate(3deg); }
+            50% { transform: rotate(-3deg); }
+        }
+
+        @keyframes gentleSwaySmall {
+            0%, 100% { transform: rotate(-2.5deg); }
+            50% { transform: rotate(2.5deg); }
+        }
+
+        @keyframes floatStar {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg) scale(1);
+                opacity: 0.85;
+            }
+            50% {
+                transform: translateY(-10px) rotate(12deg) scale(1.14);
+                opacity: 1;
+            }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Ornate Quran-style Frame */
+        .outer-frame {
+            background: linear-gradient(180deg, #ffffff 0%, var(--ivory-warm) 100%);
+            padding: 13px;
+            border-radius: 20px;
+            border: 2px solid var(--emerald-main);
+            box-shadow: 0 18px 40px rgba(4, 57, 39, 0.22);
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .calendar-box {
+            border: 1.5px solid var(--gold);
+            border-radius: 14px;
+            overflow: hidden;
+            text-align: center;
+            background-color: var(--ivory);
+            position: relative;
+        }
+
+        /* Four Geometric Corners */
+        .corner {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .corner::before {
+            content: "";
+            position: absolute;
+            width: 23px;
+            height: 23px;
+            border-color: var(--gold);
+            border-style: solid;
+            border-width: 0;
+        }
+
+        .corner::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: var(--emerald-main);
+            border-style: solid;
+            border-width: 0;
+        }
+
+        .corner-gem {
+            position: absolute;
+            width: 7.5px;
+            height: 7.5px;
+            background-color: var(--gold);
+            border: 1px solid var(--emerald-deep);
+            transform: rotate(45deg);
+        }
+
+        .corner.tl { top: 5px; left: 5px; }
+        .corner.tl::before { top: 0; left: 0; border-top-width: 2.5px; border-left-width: 2.5px; }
+        .corner.tl::after { top: 5px; left: 5px; border-top-width: 1.5px; border-left-width: 1.5px; }
+        .corner.tl .corner-gem { top: 10px; left: 10px; }
+
+        .corner.tr { top: 5px; right: 5px; }
+        .corner.tr::before { top: 0; right: 0; border-top-width: 2.5px; border-right-width: 2.5px; }
+        .corner.tr::after { top: 5px; right: 5px; border-top-width: 1.5px; border-right-width: 1.5px; }
+        .corner.tr .corner-gem { top: 10px; right: 10px; }
+
+        .corner.bl { bottom: 5px; left: 5px; }
+        .corner.bl::before { bottom: 0; left: 0; border-bottom-width: 2.5px; border-left-width: 2.5px; }
+        .corner.bl::after { bottom: 5px; left: 5px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+        .corner.bl .corner-gem { bottom: 10px; left: 10px; }
+
+        .corner.br { bottom: 5px; right: 5px; }
+        .corner.br::before { bottom: 0; right: 0; border-bottom-width: 2.5px; border-right-width: 2.5px; }
+        .corner.br::after { bottom: 5px; right: 5px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+        .corner.br .corner-gem { bottom: 10px; right: 10px; }
+
+        /* Card Header */
+        .header {
+            background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-dark), var(--emerald-main));
+            color: white;
+            padding: 24px 18px 22px;
+            position: relative;
+            border-bottom: 3px solid var(--gold);
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 14px),
+                repeating-linear-gradient(-45deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 14px);
+            pointer-events: none;
+        }
+
+        .header::after {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(245, 215, 110, 0.5);
+            border-radius: 9px;
+            pointer-events: none;
+        }
+
+        .crescent-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
+            animation: floatStar 4s ease-in-out infinite;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 0.6px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-sub {
+            margin: 5px 0 0;
+            font-size: 12px;
+            color: #fde68a;
+            letter-spacing: 0.35px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Date Display Section */
+        .date-section {
+            padding: 22px 18px 16px;
+            background: linear-gradient(180deg, var(--ivory) 0%, var(--ivory-warm) 100%);
+            position: relative;
+        }
+
+        .hijri-date {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--emerald-deep);
+            margin: 2px 0 6px 0;
+        }
+
+        .english-date {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px auto 2px;
+            width: 82%;
+        }
+
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: "";
+            flex: 1;
+            height: 1.5px;
+            background: linear-gradient(to right, transparent, var(--gold), var(--emerald-main));
+        }
+
+        .ornament-divider::after {
+            background: linear-gradient(to left, transparent, var(--gold), var(--emerald-main));
+        }
+
+        .diamond {
+            width: 9px;
+            height: 9px;
+            background-color: var(--gold);
+            border: 1px solid var(--emerald-deep);
+            transform: rotate(45deg);
+        }
+
+        /* Months & Details Section */
+        .months-list {
+            background-color: var(--emerald-tint);
+            padding: 16px 18px 22px;
+            text-align: left;
+            font-size: 14px;
+            color: var(--text-dark);
+            border-top: 2px dashed var(--gold);
+        }
+
+        .months-list h3 {
+            margin: 0 0 11px 0;
+            color: var(--emerald-deep);
+            text-align: center;
+            font-size: 16px;
+            letter-spacing: 0.4px;
+        }
+
+        .months-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .month-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            background-color: #ffffff;
+            border: 1px solid rgba(15, 118, 110, 0.22);
+            border-left: 3.5px solid var(--emerald-main);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+            user-select: none;
+        }
+
+        .month-item:hover,
+        .month-item.active {
+            background-color: #f2fbf7;
+            border-color: var(--gold);
+            border-left-color: var(--emerald-deep);
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(4, 57, 39, 0.12);
+        }
+
+        .month-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 13px;
+        }
+
+        .see-details-box {
+            position: absolute;
+            top: -28px;
+            right: 4px;
+            background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-main));
+            color: #fffbeb;
+            border: 1px solid var(--gold);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 6px;
+            box-shadow: 0 5px 12px rgba(4, 57, 39, 0.25);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(4px);
+            transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 20;
+        }
+
+        .see-details-box::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            right: 12px;
+            border-width: 5px 5px 0;
+            border-style: solid;
+            border-color: var(--emerald-deep) transparent transparent transparent;
+        }
+
+        .month-item:hover .see-details-box {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .detail-panel {
+            margin-top: 13px;
+            padding: 13px 15px;
+            background: linear-gradient(180deg, #ffffff 0%, var(--ivory) 100%);
+            border: 1.5px solid var(--gold);
+            border-radius: 11px;
+            box-shadow: 0 6px 16px rgba(4, 57, 39, 0.09);
+            text-align: left;
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .detail-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--emerald-deep);
+        }
+
+        .detail-tag {
+            font-size: 11px;
+            background-color: var(--emerald-soft);
+            color: var(--emerald-deep);
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .detail-text {
+            margin: 0;
+            font-size: 12.5px;
+            line-height: 1.55;
+            color: var(--text-muted);
+        }
+
+        /* Left Bottom Corner "See in Urdu" Button */
+        .urdu-corner-btn {
+            position: fixed;
+            left: 18px;
+            bottom: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 17px;
+            background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-main));
+            color: #fffbeb;
+            border: 1.5px solid var(--gold);
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(4, 57, 39, 0.28);
+            z-index: 50;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .urdu-corner-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(4, 57, 39, 0.35);
+        }
+
+        .urdu-corner-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--gold-bright);
+            box-shadow: 0 0 8px var(--gold-bright);
+        }
+
+        body.urdu-mode .months-list,
+        body.urdu-mode .detail-panel,
+        body.urdu-mode .detail-text {
+            direction: rtl;
+            text-align: right;
+        }
+
+        body.urdu-mode .month-item {
+            border-left: 1px solid rgba(15, 118, 110, 0.22);
+            border-right: 3.5px solid var(--emerald-main);
+        }
+
+        body.urdu-mode .month-item:hover,
+        body.urdu-mode .month-item.active {
+            border-right-color: var(--emerald-deep);
+        }
+
+        @media (max-width: 960px) {
+            .page-stage {
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+            }
+            .side-panel {
+                max-width: 450px;
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-around;
+                gap: 12px;
+            }
+            .side-row {
+                width: auto;
+                gap: 12px;
+            }
+            .side-divider-line {
+                display: none;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .months-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Moving Ambient Sparkles -->
+    <div class="ambient-layer">
+        <span class="sparkle s1"></span>
+        <span class="sparkle s2"></span>
+        <span class="sparkle s3"></span>
+        <span class="sparkle s4"></span>
+        <span class="sparkle s5"></span>
+        <span class="sparkle s6"></span>
+    </div>
+
+    <!-- Top Purpose Title Banner -->
+    <div class="top-purpose-banner">
+        <div class="purpose-left">
+            <span class="purpose-dot"></span>
+            <div>
+                <h2 class="purpose-title" id="bannerTitle">Islamic Calendar — Hijri & Gregorian Dates Guide</h2>
+                <p class="purpose-desc" id="bannerDesc">Track today's Islamic & English dates and explore all 12 Hijri months with instant details.</p>
+            </div>
+        </div>
+        <span class="purpose-pill" id="bannerBadge">12 Lunar Months • Bilingual</span>
+    </div>
+
+    <div class="page-stage">
+        <!-- Left Rich Animated Column -->
+        <div class="side-panel left">
+            <div class="side-row">
+                <div class="lantern-wrap">
+                    <svg width="74" height="148" viewBox="0 0 76 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="38" y1="0" x2="38" y2="18" stroke="#d4af37" stroke-width="2.5"/>
+                        <circle cx="38" cy="21" r="4.5" stroke="#043927" stroke-width="2" fill="#f5d76e"/>
+                        <polygon points="22,36 54,36 46,26 30,26" fill="#043927" stroke="#d4af37" stroke-width="1.8"/>
+                        <path d="M22 36 L16 64 L23 116 L53 116 L60 64 L54 36 Z" fill="#0f766e" stroke="#d4af37" stroke-width="2"/>
+                        <path d="M27 42 L23 64 L28 110 L48 110 L53 64 L49 42 Z" fill="#fef3c7" fill-opacity="0.95" stroke="#d4af37" stroke-width="1.4"/>
+                        <circle cx="38" cy="76" r="8" fill="#fbbf24" opacity="0.68"/>
+                        <polygon points="21,116 55,116 47,126 29,126" fill="#043927" stroke="#d4af37" stroke-width="1.8"/>
+                        <line x1="38" y1="126" x2="38" y2="148" stroke="#d4af37" stroke-width="2"/>
+                        <circle cx="38" cy="149" r="3" fill="#043927"/>
+                    </svg>
+                </div>
+
+                <div class="floating-star">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="12,2 14.8,8.5 22,9.2 16.5,13.9 18.2,21 12,17.2 5.8,21 7.5,13.9 2,9.2 9.2,8.5" fill="#d4af37" stroke="#043927" stroke-width="1.1"/>
+                    </svg>
+                </div>
+            </div>
+
+            <span class="side-divider-line"></span>
+
+            <div class="side-row">
+                <div class="orbit-badge">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16.5 17.5C12.36 17.5 9 14.14 9 10C9 7.2 10.53 4.76 12.8 3.47C8.48 3.65 5 7.2 5 11.6C5 16.19 8.71 19.9 13.3 19.9C16.25 19.9 18.85 18.35 20.32 16.03C19.17 16.95 17.88 17.5 16.5 17.5Z" fill="#0f766e"/>
+                    </svg>
+                </div>
+
+                <div class="pulse-medallion" id="leftBadgeText">Hijri • 12 Months</div>
+
+                <div class="floating-star delay-1">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="12,2 14.8,8.5 22,9.2 16.5,13.9 18.2,21 12,17.2 5.8,21 7.5,13.9 2,9.2 9.2,8.5" fill="#f5d76e" stroke="#0f766e" stroke-width="1.2"/>
+                    </svg>
+                </div>
+            </div>
+
+            <span class="side-divider-line"></span>
+
+            <div class="side-row">
+                <div class="lantern-wrap medium">
+                    <svg width="62" height="124" viewBox="0 0 76 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="38" y1="0" x2="38" y2="18" stroke="#d4af37" stroke-width="2.5"/>
+                        <circle cx="38" cy="21" r="4.5" stroke="#043927" stroke-width="2" fill="#f5d76e"/>
+                        <polygon points="22,36 54,36 46,26 30,26" fill="#043927" stroke="#d4af37" stroke-width="1.8"/>
+                        <path d="M22 36 L16 64 L23 116 L53 116 L60 64 L54 36 Z" fill="#065f46" stroke="#d4af37" stroke-width="2"/>
+                        <path d="M27 42 L23 64 L28 110 L48 110 L53 64 L49 42 Z" fill="#fde68a" fill-opacity="0.92" stroke="#d4af37" stroke-width="1.4"/>
+                        <polygon points="21,116 55,116 47,126 29,126" fill="#0f766e" stroke="#d4af37" stroke-width="1.8"/>
+                        <line x1="38" y1="126" x2="38" y2="146" stroke="#d4af37" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <div class="lantern-wrap small">
+                    <svg width="50" height="102" viewBox="0 0 76 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="38" y1="0" x2="38" y2="18" stroke="#d4af37" stroke-width="2.5"/>
+                        <circle cx="38" cy="21" r="4.5" stroke="#043927" stroke-width="2" fill="#f5d76e"/>
+                        <polygon points="22,36 54,36 46,26 30,26" fill="#043927" stroke="#d4af37" stroke-width="1.8"/>
+                        <path d="M22 36 L16 64 L23 116 L53 116 L60 64 L54 36 Z" fill="#0f766e" stroke="#d4af37" stroke-width="2"/>
+                        <path d="M27 42 L23 64 L28 110 L48 110 L53 64 L49 42 Z" fill="#fef3c7" fill-opacity="0.92" stroke="#d4af37" stroke-width="1.4"/>
+                        <polygon points="21,116 55,116 47,126 29,126" fill="#043927" stroke="#d4af37" stroke-width="1.8"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Calendar Frame -->
+        <div class="outer-frame">
+            <span class="corner tl"><span class="corner-gem"></span></span>
+            <span class="corner tr"><span class="corner-gem"></span></span>
+            <span class="corner bl"><span class="corner-gem"></span></span>
+            <span class="corner br"><span class="corner-gem"></span></span>
+
+            <div class="calendar-box">
+                <div class="header">
+                    <div class="crescent-badge">
+                        <svg width="34" height="34" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21.5 22.5C16.25 22.5 12 18.25 12 13C12 9.45 13.95 6.35 16.83 4.72C11.35 4.95 7 9.44 7 15C7 20.8 11.7 25.5 17.5 25.5C21.24 25.5 24.53 23.54 26.4 20.6C24.94 21.77 23.3 22.5 21.5 22.5Z" fill="#f5d76e"/>
+                            <polygon points="23,7 24.1,9.4 26.7,9.7 24.8,11.5 25.3,14.1 23,12.8 20.7,14.1 21.2,11.5 19.3,9.7 21.9,9.4" fill="#fde68a"/>
+                        </svg>
+                    </div>
+                    <h1 id="mainTitle">Islamic Calendar</h1>
+                    <p class="header-sub" id="subTitle">Hover over any month to see details</p>
+                </div>
+
+                <div class="date-section">
+                    <div class="hijri-date" id="hijri">Islamic Calendar</div>
+                    <div class="english-date" id="gregorian"></div>
+
+                    <div class="ornament-divider">
+                        <span class="diamond"></span>
+                    </div>
+                </div>
+
+                <div class="months-list">
+                    <h3 id="monthsHeading">12 Islamic Months</h3>
+                    <div class="months-grid" id="monthsGrid"></div>
+
+                    <div class="detail-panel" id="detailPanel">
+                        <div class="detail-header">
+                            <span class="detail-title" id="detailTitle">1. Muharram</span>
+                            <span class="detail-tag" id="detailBadge">Sacred Month</span>
+                        </div>
+                        <p class="detail-text" id="detailText">
+                            First month of the Islamic lunar year and one of the four sacred months, featuring the Day of Ashura on the 10th.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Rich Animated Column -->
+        <div class="side-panel right">
+            <div class="side-row">
+                <div class="floating-star delay-2">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="12,2 14.8,8.5 22,9.2 16.5,13.9 18.2,21 12,17.2 5.8,21 7.5,13.9 2,9.2 9.2,8.5" fill="#d4af37" stroke="#043927" stroke-width="1.1"/>
+                    </svg>
+                </div>
+
+                <div class="lantern-wrap">
+                    <svg width="74" height="148" viewBox="0 0 76 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="38" y1="0" x2="38" y2="18" stroke="#d4af37" stroke-width="2.5"/>
+                        <circle cx="38" cy="21" r="4.5" stroke="#043927" stroke-width="2" fill="#f5d76e"/>
+                        <polygon points="22,36 54,36 46,26 30,26" fill="#043927" stroke="#d4af37" stroke-width="1.8"/>
+                        <path d="M22 36 L16 64 L23 116 L53 116 L60 64 L54 36 Z" fill="#0f766e" stroke="#d4af37" stroke-width="2"/>
+                        <path d="M27 42 L23 64 L28 110 L48 110 L53 64 L49 42 Z" fill="#fef3c7" fill-opacity="0.95" stroke="#d4af37" stroke-width="1.4"/>
+                        <circle cx="38" cy="76" r="8" fill="#fbbf24" opacity="0.68"/>
+                        <polygon points="21,116 55,116 47,126 29,126" fill="#043927" stroke="#d4af37" stroke-width="1.8"/>
+                        <line x1="38" y1="126" x2="38" y2="148" stroke="#d4af37" stroke-width="2"/>
+                        <circle cx="38" cy="149" r="3" fill="#043927"/>
+                    </svg>
+                </div>
+            </div>
+
+            <span class="side-divider-line"></span>
+
+            <div class="side-row">
+                <div class="floating-star delay-3">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="12,2 14.8,8.5 22,9.2 16.5,13.9 18.2,21 12,17.2 5.8,21 7.5,13.9 2,9.2 9.2,8.5" fill="#f5d76e" stroke="#0f766e" stroke-width="1.2"/>
+                    </svg>
+                </div>
+
+                <div class="pulse-medallion" id="rightBadgeText">Green & Gold Theme</div>
+
+                <div class="orbit-badge">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="12,2 14.5,9.5 22,12 14.5,14.5 12,22 9.5,14.5 2,12 9.5,9.5" fill="#d4af37"/>
+                    </svg>
+                </div>
+            </div>
+
+            <span class="side-divider-line"></span>
+
+            <div class="side-row">
+                <div class="lantern-wrap small">
+                    <svg width="50" height="102" viewBox="0 0 76 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="38" y1="0" x2="38" y2="18" stroke="#d4af37" stroke-width="2.5"/>
+                        <circle cx="38" cy="21" r="4.5" stroke="#043927" stroke-width="2" fill="#f5d76e"/>
+                        <polygon points="22,36 54,36 46,26 30,26" fill="#043927" stroke="#d4af37" stroke-width="1.8"/>
+                        <path d="M22 36 L16 64 L23 116 L53 116 L60 64 L54 36 Z" fill="#0f766e" stroke="#d4af37" stroke-width="2"/>
+                        <path d="M27 42 L23 64 L28 110 L48 110 L53 64 L49 42 Z" fill="#fef3c7" fill-opacity="0.92" stroke="#d4af37" stroke-width="1.4"/>
+                        <polygon points="21,116 55,116 47,126 29,126" fill="#043927" stroke="#d4af37" stroke-width="1.8"/>
+                    </svg>
+                </div>
+
+                <div class="lantern-wrap medium">
+                    <svg width="62" height="124" viewBox="0 0 76 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="38" y1="0" x2="38" y2="18" stroke="#d4af37" stroke-width="2.5"/>
+                        <circle cx="38" cy="21" r="4.5" stroke="#043927" stroke-width="2" fill="#f5d76e"/>
+                        <polygon points="22,36 54,36 46,26 30,26" fill="#043927" stroke="#d4af37" stroke-width="1.8"/>
+                        <path d="M22 36 L16 64 L23 116 L53 116 L60 64 L54 36 Z" fill="#065f46" stroke="#d4af37" stroke-width="2"/>
+                        <path d="M27 42 L23 64 L28 110 L48 110 L53 64 L49 42 Z" fill="#fde68a" fill-opacity="0.92" stroke="#d4af37" stroke-width="1.4"/>
+                        <polygon points="21,116 55,116 47,126 29,126" fill="#0f766e" stroke="#d4af37" stroke-width="1.8"/>
+                        <line x1="38" y1="126" x2="38" y2="146" stroke="#d4af37" stroke-width="2"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Left Bottom Corner Button -->
+    <button type="button" class="urdu-corner-btn" id="urduToggleBtn">
+        <span class="urdu-corner-dot"></span>
+        <span id="urduBtnText">See in Urdu</span>
+    </button>
+
+    <script>
+        (function () {
+            var isUrdu = false;
+            var selectedIndex = 0;
+
+            var monthsData = [
+                {
+                    num: 1,
+                    nameEn: "Muharram",
+                    nameUr: "محرم الحرام",
+                    tagEn: "Sacred Month",
+                    tagUr: "حرمت والا مہینہ",
+                    infoEn: "First month of the Islamic lunar year and one of the four sacred months, featuring the Day of Ashura on the 10th.",
+                    infoUr: "اسلامی قمری سال کا پہلا مہینہ اور چار حرمت والے مہینوں میں سے ایک ہے؛ 10 محرم کو یومِ عاشورہ ہوتا ہے۔"
+                },
+                {
+                    num: 2,
+                    nameEn: "Safar",
+                    nameUr: "صفر المظفر",
+                    tagEn: "Month 2",
+                    tagUr: "دوسرا مہینہ",
+                    infoEn: "Second month of the Hijri calendar; historically associated with travel and early journeys in Arabia.",
+                    infoUr: "ہجری تقویم کا دوسرا مہینہ ہے جو اسلامی سال کے آغاز کے بعد آتا ہے۔"
+                },
+                {
+                    num: 3,
+                    nameEn: "Rabi' al-Awwal",
+                    nameUr: "ربیع الاول",
+                    tagEn: "Month 3",
+                    tagUr: "تیسرا مہینہ",
+                    infoEn: "Third Islamic month, marking the blessed birth month of Prophet Muhammad (peace be upon him).",
+                    infoUr: "اسلامی سال کا تیسرا مہینہ ہے جس میں نبی کریم ﷺ کی ولادتِ باسعادت ہوئی۔"
+                },
+                {
+                    num: 4,
+                    nameEn: "Rabi' al-Thani",
+                    nameUr: "ربیع الثانی",
+                    tagEn: "Month 4",
+                    tagUr: "چوتھا مہینہ",
+                    infoEn: "Fourth month of the Islamic calendar, following Rabi' al-Awwal in the lunar cycle.",
+                    infoUr: "ہجری سال کا چوتھا مہینہ ہے جو ربیع الاول کے بعد آتا ہے۔"
+                },
+                {
+                    num: 5,
+                    nameEn: "Jumada al-Awwal",
+                    nameUr: "جمادی الاول",
+                    tagEn: "Month 5",
+                    tagUr: "پانچواں مہینہ",
+                    infoEn: "Fifth month of the Hijri year; its name comes from roots linked to dryness or frost in early seasons.",
+                    infoUr: "ہجری تقویم کا پانچواں مہینہ ہے جس کا نام قدیم موسمی روایات سے جڑا ہے۔"
+                },
+                {
+                    num: 6,
+                    nameEn: "Jumada al-Thani",
+                    nameUr: "جمادی الثانی",
+                    tagEn: "Month 6",
+                    tagUr: "چھٹا مہینہ",
+                    infoEn: "Sixth month of the Islamic calendar, completing the first half of the lunar year.",
+                    infoUr: "اسلامی سال کا چھٹا مہینہ ہے جو سال کے ابتدائی حصے کو مکمل کرتا ہے۔"
+                },
+                {
+                    num: 7,
+                    nameEn: "Rajab",
+                    nameUr: "رجب المرجب",
+                    tagEn: "Sacred Month",
+                    tagUr: "حرمت والا مہینہ",
+                    infoEn: "One of the four sacred months in Islam, revered for peace, reflection, and preparing spiritually for Ramadan.",
+                    infoUr: "اسلام کے چار حرمت والے مہینوں میں شامل ہے، جسے عبادت، سکون اور رمضان کی تیاری کے لیے اہم سمجھا جاتا ہے۔"
+                },
+                {
+                    num: 8,
+                    nameEn: "Sha'ban",
+                    nameUr: "شعبان المعظم",
+                    tagEn: "Month 8",
+                    tagUr: "آٹھواں مہینہ",
+                    infoEn: "Eighth lunar month directly preceding Ramadan, known for increased voluntary fasting and worship.",
+                    infoUr: "رمضان المبارک سے ٹھیک پہلے آنے والا آٹھواں مہینہ ہے جس میں نفلی روزوں اور عبادت کا اہتمام کیا جاتا ہے۔"
+                },
+                {
+                    num: 9,
+                    nameEn: "Ramadan",
+                    nameUr: "رمضان المبارک",
+                    tagEn: "Month of Fasting",
+                    tagUr: "ماہِ صیام و قرآن",
+                    infoEn: "Ninth month of the Islamic calendar—month of fasting, Quran recitation, night prayers, and Laylat al-Qadr.",
+                    infoUr: "اسلامی تقویم کا نواں مہینہ ہے؛ روزوں، تلاوتِ قرآن، تراویح اور شبِ قدر کی برکتوں والا مہینہ ہے۔"
+                },
+                {
+                    num: 10,
+                    nameEn: "Shawwal",
+                    nameUr: "شوال المکرم",
+                    tagEn: "Eid al-Fitr",
+                    tagUr: "عید الفطر",
+                    infoEn: "Begins with Eid al-Fitr on the 1st, celebrating the completion of Ramadan fasting; six days of fasting here are also loved.",
+                    infoUr: "پہلی شوال کو عید الفطر آتی ہے؛ اس مہینے میں چھ نفلی روزے رکھنے کی بھی بڑی فضیلت ہے۔"
+                },
+                {
+                    num: 11,
+                    nameEn: "Dhu al-Qi'dah",
+                    nameUr: "ذوالقعدہ",
+                    tagEn: "Sacred Month",
+                    tagUr: "حرمت والا مہینہ",
+                    infoEn: "Eleventh month and one of the four sacred months, preceding the Hajj pilgrimage season.",
+                    infoUr: "گیارہواں اور چار حرمت والے مہینوں میں سے ایک ہے جو ایامِ حج سے پہلے آتا ہے۔"
+                },
+                {
+                    num: 12,
+                    nameEn: "Dhu al-Hijjah",
+                    nameUr: "ذوالحجہ",
+                    tagEn: "Hajj & Eid al-Adha",
+                    tagUr: "حج و عید الاضحیٰ",
+                    infoEn: "Twelfth and sacred month hosting the Hajj pilgrimage, the Day of Arafah, and Eid al-Adha on the 10th.",
+                    infoUr: "بارہواں اور حرمت والا مہینہ ہے جس میں مناسکِ حج، یومِ عرفہ اور 10 تاریخ کو عید الاضحیٰ ہوتی ہے۔"
+                }
+            ];
+
+            var bannerTitleEl = document.getElementById('bannerTitle');
+            var bannerDescEl = document.getElementById('bannerDesc');
+            var bannerBadgeEl = document.getElementById('bannerBadge');
+            var leftBadgeEl = document.getElementById('leftBadgeText');
+            var rightBadgeEl = document.getElementById('rightBadgeText');
+            var mainTitleEl = document.getElementById('mainTitle');
+            var subTitleEl = document.getElementById('subTitle');
+            var monthsHeadingEl = document.getElementById('monthsHeading');
+            var gridEl = document.getElementById('monthsGrid');
+            var titleEl = document.getElementById('detailTitle');
+            var badgeEl = document.getElementById('detailBadge');
+            var textEl = document.getElementById('detailText');
+            var urduBtnEl = document.getElementById('urduToggleBtn');
+            var urduBtnTextEl = document.getElementById('urduBtnText');
+            var hijriEl = document.getElementById('hijri');
+            var gregorianEl = document.getElementById('gregorian');
+            var today = new Date();
+
+            function renderDates() {
+                if (gregorianEl) {
+                    try {
+                        gregorianEl.innerText = today.toLocaleDateString(isUrdu ? 'ur-PK' : 'en-US', {
+                            weekday: 'long',
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric'
+                        });
+                    } catch (e) {
+                        gregorianEl.innerText = today.toDateString();
+                    }
+                }
+
+                if (hijriEl) {
+                    var locales = isUrdu
+                        ? ['ur-PK-u-ca-islamic-umalqura', 'ar-SA-u-ca-islamic-umalqura', 'en-US-u-ca-islamic-umalqura']
+                        : ['en-US-u-ca-islamic-umalqura', 'en-US-u-ca-islamic-civil', 'en-u-ca-islamic'];
+
+                    var done = false;
+                    for (var k = 0; k < locales.length; k++) {
+                        try {
+                            var formatted = new Intl.DateTimeFormat(locales[k], {
+                                day: 'numeric',
+                                month: 'long',
+                                year: 'numeric'
+                            }).format(today);
+
+                            if (formatted && formatted.indexOf('Invalid') === -1) {
+                                hijriEl.innerText = formatted;
+                                done = true;
+                                break;
+                            }
+                        } catch (err) {
+                            // Next locale
+                        }
+                    }
+                    if (!done) {
+                        hijriEl.innerText = isUrdu ? 'اسلامی کیلنڈر' : 'Islamic Calendar';
+                    }
+                }
+            }
+
+            function renderDetailPanel() {
+                var m = monthsData[selectedIndex];
+                if (!m) return;
+                titleEl.innerText = m.num + ". " + (isUrdu ? m.nameUr : m.nameEn);
+                badgeEl.innerText = isUrdu ? m.tagUr : m.tagEn;
+                textEl.innerText = isUrdu ? m.infoUr : m.infoEn;
+            }
+
+            function renderMonthsGrid() {
+                if (!gridEl) return;
+                gridEl.innerHTML = '';
+
+                for (var i = 0; i < monthsData.length; i++) {
+                    (function (idx) {
+                        var m = monthsData[idx];
+                        var btn = document.createElement('div');
+                        btn.className = 'month-item' + (idx === selectedIndex ? ' active' : '');
+
+                        var label = document.createElement('span');
+                        label.className = 'month-label';
+                        label.innerText = m.num + ". " + (isUrdu ? m.nameUr : m.nameEn);
+
+                        var hoverBox = document.createElement('span');
+                        hoverBox.className = 'see-details-box';
+                        hoverBox.innerText = isUrdu ? 'تفصیل دیکھیں' : 'See details';
+
+                        btn.appendChild(label);
+                        btn.appendChild(hoverBox);
+
+                        btn.addEventListener('click', function () {
+                            selectedIndex = idx;
+                            var allItems = gridEl.querySelectorAll('.month-item');
+                            for (var j = 0; j < allItems.length; j++) {
+                                allItems[j].classList.remove('active');
+                            }
+                            btn.classList.add('active');
+                            renderDetailPanel();
+                        });
+
+                        gridEl.appendChild(btn);
+                    })(i);
+                }
+            }
+
+            function applyLanguageUI() {
+                if (isUrdu) {
+                    document.body.classList.add('urdu-mode');
+                    bannerTitleEl.innerText = 'اسلامی کیلنڈر — ہجری و عیسوی تاریخیں اور بارہ مہینے';
+                    bannerDescEl.innerText = 'آج کی اسلامی و انگریزی تاریخ دیکھیں اور کسی بھی مہینے پر ماؤس لے جا کر اس کی تفصیل جانیں۔';
+                    bannerBadgeEl.innerText = '12 قمری مہینے • اردو / انگلش';
+                    leftBadgeEl.innerText = 'ہجری • 12 مہینے';
+                    rightBadgeEl.innerText = 'سبز و سنہری تھیم';
+                    mainTitleEl.innerText = 'اسلامی کیلنڈر';
+                    subTitleEl.innerText = 'کسی بھی مہینے پر ماؤس لے جا کر تفصیل دیکھیں';
+                    monthsHeadingEl.innerText = 'بارہ اسلامی مہینے';
+                    urduBtnTextEl.innerText = 'See in English';
+                } else {
+                    document.body.classList.remove('urdu-mode');
+                    bannerTitleEl.innerText = 'Islamic Calendar — Hijri & Gregorian Dates Guide';
+                    bannerDescEl.innerText = "Track today's Islamic & English dates and explore all 12 Hijri months with instant details.";
+                    bannerBadgeEl.innerText = '12 Lunar Months • Bilingual';
+                    leftBadgeEl.innerText = 'Hijri • 12 Months';
+                    rightBadgeEl.innerText = 'Green & Gold Theme';
+                    mainTitleEl.innerText = 'Islamic Calendar';
+                    subTitleEl.innerText = 'Hover over any month to see details';
+                    monthsHeadingEl.innerText = '12 Islamic Months';
+                    urduBtnTextEl.innerText = 'See in Urdu';
+                }
+                renderMonthsGrid();
+                renderDetailPanel();
+                renderDates();
+            }
+
+            if (urduBtnEl) {
+                urduBtnEl.addEventListener('click', function () {
+                    isUrdu = !isUrdu;
+                    applyLanguageUI();
+                });
+            }
+
+            applyLanguageUI();
+        })();
+    </script>
+
+</body>
+</html>
